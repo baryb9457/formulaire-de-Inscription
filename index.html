@@ -11,12 +11,12 @@
 
     }
     body{display: inline; background-color: #f2f2f2; overflow: hidden; place-items: center; justify-content: center; width: 100vw;  height: auto;}
-    main{display: grid; width: 100%; height: 693px; place-content: center;}
+    main{display: flex; width: 100%; height: 693px; place-content: center;}
     nav, ul{
         width: 100%; height: 100px; align-content: center; justify-items: center; background-color: whitesmoke;
     }
     form{
-     border-radius: 20px;  overflow: hidden; width: 80%; height: 100%; line-height: 2; align-items: center; border: inet; box-shadow:  10px 0px 10px 0px  gainsboro; position: relative;
+     overflow: hidden; width: 80%; height: 100%; line-height: 2; align-items: center; border: inet; box-shadow:  10px 0px 10px 0px  gainsboro; position: relative;
     }
    
 
@@ -26,8 +26,7 @@
         inset: 0;
         animation: rr  5s linear infinite ;
         position:  absolute;
-        border-left: hidden; border-right: hidden ;
-        border-radius: 20px;
+        border-left: hidden; border-right: hidden;
       
          
     }
@@ -43,8 +42,7 @@
     footer{width: 100%; height: 120px; align-content: center; justify-items: center; background-image: conic-gradient(snow, whitesmoke, white) ;}
 
     #hp{
-        width: 100%; height: 693px; position: relative; display: flex; 
-    }
+    display: grid ; width: 100%; height: 100%; place-items: center;   }
     h5{margin: auto; font-size: larger; }
     input::placeholder{
         font-size: smaller;
@@ -61,18 +59,19 @@
     font-style: oblique;
     }
     li{
-        display: none; color: red; font-size: medium; text-decoration: wavy;
+        display: none;  font-size: medium; text-decoration: wavy;
+        outline: 2px dotted;
     }
 
 
 </style>
     <nav>
-        <ul><H1>Page d'inscription</H1></ul>
+        <ul><H1 id="tt">Page d'inscription</H1></ul>
     </nav>
 </head>
 <body>
-    <main id="Main" style="position: relative; ">
-    <form role="banner" id="from">
+    <main id="Main" style="position: relative;">
+    <form role="banner" id="from" >
         <label for="email"> Email:</label>
         <input type="email" name="email" id="email"  placeholder="exemple@kam.fr" > 
         <p id="invalidEmail"></p>
@@ -91,23 +90,24 @@
         
     </form>
     
+     <div  style="display: none; position: relative; " id="hp" >
+            
+              <h5  style="margin: auto; outline: 2px inset; " >Wellcome the universe of It, we pleased to have  your here, it's enjoinment to be here </h5>
+            <div style="display: inline;   width: 100%; height: 300px;" >
+                             <a id="rf" style="text-align: center; margin-left: 5px; border-radius: 5px; background-color: gray; text-decoration: none; width: 100px; height: 25px; float: left;" href="#from">LogOut</a>  <button id="data" style="width: 100px; height: 25px;  background-color:grey; position: relative; float: right; margin-right: 12px; border-radius: 5px; ">my datas</button> 
+
+
+                        <div style="display: grid;  width: 100vw; height: 200px; background-color: whitesmoke; position: relative; justify-content: center; align-items: center;">
+                       <span style="font-size: larger; color: red; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-decoration: dashed;" >My email:</span>  <li id="datastokc1"></li> <br> <span style="font-size: larger; color: red; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-decoration: dashed;" >My passeWord:</span><li id="datastokc2"    ></li>
+                         </div>
+
+              </div>
+
+    </div>
+
     </main>
 
-    <div  style="display: grid; position: relative; " id="hp" >
-        
-    <h5  style="margin: auto;" >Wellcome the universe of It, we pleased to have  your here, it's enjoinment to be here </h5>
-        <div style="display: inline;   width: 100%; height: 300px;" >
-                        <button id="data" style="width: 100px; height: auto; margin-top: 12px; background-color:grey; margin-bottom: 12px; position: relative; place-self: center; ">my datas</button> 
-
-
-            <div style="display: flex;  width: 100vw; height: 200px; background-color: whitesmoke; position: relative; justify-content: space-around; align-items: center;">
-                <li id="datastokc1">my email</li><li id="datastokc2">my passeword</li>
-            </div>
-
-        </div>
-
-</div>
-
+   
     <script>
         const form = document.getElementById('from')
         const email = document.getElementById('email');
@@ -123,6 +123,7 @@
         const btStorageDAte = document.querySelector('#data')
         const data1 = document.querySelector("#datastokc1")
         const data2 = document.querySelector("#datastokc2")
+       
 
         const TokenEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         const TokenPsw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\d+]).{8,12}$/;
@@ -130,63 +131,76 @@
 
         form.addEventListener('submit', (event) =>{
             event.preventDefault();
-            let valider = false;
+            let valider = true;
 
 
             if(TokenEmail.test(email.value)){
                 errorEmail.textContent = "Email valid"
                 errorEmail.style.color = "green"
-                valider = true
             }else{
-                errorEmail.textContent = "Invalid eamil or null"
-                // valider = false;
+                errorEmail.textContent = "Invalid eamil or empty"
+                errorEmail.style.color = "red"
+                valider = false;
             }
 
             if(TokenPsw.test(passeword.value)){
                 errorPsw.textContent = "PSW strong"
                 errorPsw.style.color ="green"
-                valider = true
             } else{
-                errorPsw.textContent = "not strong or null"
-                // valide = false;
+                errorPsw.textContent = "not strong or empty"
+                errorPsw.style.color = "red"
+                valider = false;
             }
 
             if( confirpsw.value !== "" &&
                 confirpsw.value === passeword.value){
                 errorPswC.textContent = "PSW conform"
                 errorPswC.style.color = "green"
-                valider = true
             }else{
-                errorPswC.textContent = "PSW not conform or null"
+                errorPswC.textContent = "PSW not conform or empty"
+                errorPswC.style.color = "red"
+                valider = false;
             }
 
-            if(valider);
-
-            document.querySelector('#Main').style.display = "none"
-            HomePage.style.display = "block"
-           
-
             
-        })
+            if(valider){
+                form.style.display = "none"
+                HomePage.style.display = "block"
+            }
+
+          
+               
+
         
-
-        btStorageDAte.addEventListener('click', ()=> {
-       
-           
-            data2.style.display = "block"
-
-            data2.value = "My passe word:" + passeword.value;
-
-            data1.value = "my email:" + email.value;
-
-            if( data1.style.display === "block"? data1.style.display = "none" : data1.style.display = "blokc");
-                
-        
-
-        })
-
       
+            
+        });
+        
+        btStorageDAte.addEventListener('click', () => {
+            if(data1.style.display === "block"){
+        
+                data1.style.display = "none"
+            } else{ data1.style.display = "block"
+                data1.textContent = email.value;
+            }
 
+            if(data2.style.display === "block"){
+                data2.style.display = "none"
+            } else{
+                data2.style.display =  "block"
+                data2.textContent = passeword.value;
+
+            }
+            document.getElementById("tt").textContent = "My Espace IT";
+        })
+     
+ document.getElementById('rf').addEventListener('click', ()=>{
+            HomePage.style.display = "none"
+            form.style.display = "block"
+            email.value = "";
+            passeword.value = "";
+            confirpsw.value = ""    
+        })
 
     </script>
 
