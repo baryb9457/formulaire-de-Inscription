@@ -8,15 +8,21 @@
 <style>
     *{
         box-sizing: border-box; margin: 0; padding: 0;
-
+        background-color: white;
+        color: rgb(65, 129, 189);
     }
     body{display: inline; background-color: #f2f2f2; overflow: hidden; place-items: center; justify-content: center; width: 100vw;  height: auto;}
     main{display: flex; width: 100%; height: 693px; place-content: center;}
     nav, ul{
-        width: 100%; height: 100px; align-content: center; justify-items: center; background-color: whitesmoke;
+        width: 100%; height: 100px; align-content: center; justify-items: center; background-color: white; border-bottom: 2px solid;
+    }
+    nav{
+        border: 12px solid   ;
+        border-bottom-left-radius: 10% ;
+        border-bottom-right-radius: 10% ;
     }
     form{
-     overflow: hidden; width: 80%; height: 100%; line-height: 2; align-items: center; border: inet; box-shadow:  10px 0px 10px 0px  gainsboro; position: relative;
+     width: 80%; border-bottom: 2px solid; height: 100%; line-height: 2;  align-content: center; justify-items: center;  box-shadow:  10px 0px 10px 0px  gainsboro; position: relative;
     }
    
 
@@ -34,15 +40,24 @@
 
 
     input, p{
-        width: 100%; height: auto; font-size: medium; 
+        width: 50%; height: auto; font-size: medium; 
         
     }
-    p{ color: crimson; position: relative; font-size: medium; font-style: oblique; position: relative; padding-top: -4px; text-decoration: underline;}
+    input{
+        float: right;
+        margin-right: 25%;
+        border-radius: 2px;
+    }
+    label{
+        font: icon;
+        margin-left: 4%;
+    }
+    p{  position: relative; font-size: medium; font-style: oblique; position: relative; padding-top: -4px; text-decoration: underline;}
     label{ margin-top: 15px }
-    footer{width: 100%; height: 120px; align-content: center; justify-items: center; background-image: conic-gradient(snow, whitesmoke, white) ;}
+    footer{width: 100%; height: 120px; align-content: center; justify-items: center; background-color: snow; font-size: larger; }
 
     #hp{
-    display: grid ; width: 100%; height: 100%; place-items: center;   }
+    display: grid ; width: 100%; height: 100%; place-items: center; padding: 12px;  border-bottom: 2px solid; }
     h5{margin: auto; font-size: larger; }
     input::placeholder{
         font-size: smaller;
@@ -57,10 +72,19 @@
 
     button:hover{
     font-style: oblique;
+
     }
+
     li{
         display: none;  font-size: medium; text-decoration: wavy;
-        outline: 2px dotted;
+        outline: 0.2px solid;
+        outline-style: dotted;
+        outline-color: rgb(44, 130, 170);
+        overflow: hidden;
+        font-size: small;
+        font: icon;
+        text-align: center;
+    
     }
 
 
@@ -85,21 +109,24 @@
         <p id="nonCorrespondance"></p>
          <br>
 
-        <button type="submit" id="bts" style="width: 100%; " > Soumettre</button>     
+        <button type="submit" id="bts" style="width: 50%; margin-left: 25%; " > Soumettre</button>     
         <p id="completAllValue"></p>
         
     </form>
     
-     <div  style="display: none; position: relative; " id="hp" >
+     <div  style="display: none; position: relative; padding: 12px; " id="hp" >
             
-              <h5  style="margin: auto; outline: 2px inset; " >Wellcome the universe of It, we pleased to have  your here, it's enjoinment to be here </h5>
-            <div style="display: inline;   width: 100%; height: 300px;" >
-                             <a id="rf" style="text-align: center; margin-left: 5px; border-radius: 5px; background-color: gray; text-decoration: none; width: 100px; height: 25px; float: left;" href="#from">LogOut</a>  <button id="data" style="width: 100px; height: 25px;  background-color:grey; position: relative; float: right; margin-right: 12px; border-radius: 5px; ">my datas</button> 
+              <h5  style=" margin-bottom:40px; outline: 1px inset; place-self: initial; " >Wellcome to universe of It, we pleased to have  your here, it's enjoinment to be here </h5>     
+                   <div style="display: inline; margin-top: 12px;     width: 100%; height: 300px; place-self: center;" >
+                             <button type="button" id="rf" style="text-align: center; margin-left: 5px; border-radius: 5px;  width: 100px; height: 25px; float: left; font:icon;" >LogOut</button>  <button id="data" style="width: 100px; height: 25px; font:icon;   position: relative; float: right; margin-right: 12px; border-radius: 5px; ">my datas</button> 
 
 
-                        <div style="display: grid;  width: 100vw; height: 200px; background-color: whitesmoke; position: relative; justify-content: center; align-items: center;">
-                       <span style="font-size: larger; color: red; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-decoration: dashed;" >My email:</span>  <li id="datastokc1"></li> <br> <span style="font-size: larger; color: red; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; text-decoration: dashed;" >My passeWord:</span><li id="datastokc2"    ></li>
-                         </div>
+                        <div style="display: grid; margin-left: 35%; margin-top: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; text-align: center;  width: 100%; height: 200px;  position: relative;   place-self: center;">
+
+                       <div style="float: left; display:flex; align-items: center; gap: 0.5rem; min-width: 0; position: relative; " > <span style="font-size: large; overflow: anywhere; position: static; color: red; font-family:  sans-serif; " >My email:</span><li id="datastokc1"></li></div> 
+                       <div style="float: right; display: flex;  align-items: center; gap: 0.5rem; min-width: 0; position: relative; "> <span style="font-size: large; overflow: anywhere; color: red; position: static; font-family:   sans-serif; " >My passe Word:</span><li  id="datastokc2"></li></div>
+                
+                </div>
 
               </div>
 
@@ -126,7 +153,7 @@
        
 
         const TokenEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        const TokenPsw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\d+]).{8,12}$/;
+        const TokenPsw = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\d+])(?=.*[? @/.$!*#]).{8,12}$/;
         
 
         form.addEventListener('submit', (event) =>{
@@ -138,7 +165,7 @@
                 errorEmail.textContent = "Email valid"
                 errorEmail.style.color = "green"
             }else{
-                errorEmail.textContent = "Invalid eamil or empty"
+                errorEmail.textContent = "Invalid eamil or empty!"
                 errorEmail.style.color = "red"
                 valider = false;
             }
@@ -147,7 +174,7 @@
                 errorPsw.textContent = "PSW strong"
                 errorPsw.style.color ="green"
             } else{
-                errorPsw.textContent = "not strong or empty"
+                errorPsw.textContent = "not strong or empty!"
                 errorPsw.style.color = "red"
                 valider = false;
             }
@@ -157,7 +184,7 @@
                 errorPswC.textContent = "PSW conform"
                 errorPswC.style.color = "green"
             }else{
-                errorPswC.textContent = "PSW not conform or empty"
+                errorPswC.textContent = "PSW not conform or empty!"
                 errorPswC.style.color = "red"
                 valider = false;
             }
@@ -167,13 +194,9 @@
                 form.style.display = "none"
                 HomePage.style.display = "block"
             }
+            document.getElementById("tt").textContent = "My Espace IT";
 
-          
                
-
-        
-      
-            
         });
         
         btStorageDAte.addEventListener('click', () => {
@@ -191,7 +214,6 @@
                 data2.textContent = passeword.value;
 
             }
-            document.getElementById("tt").textContent = "My Espace IT";
         })
      
  document.getElementById('rf').addEventListener('click', ()=>{
@@ -200,6 +222,10 @@
             email.value = "";
             passeword.value = "";
             confirpsw.value = ""    
+        })
+
+        bouttonDEnvoyer.addEventListener('click',  ()=>{
+            this.style.padding = "25px"
         })
 
     </script>
